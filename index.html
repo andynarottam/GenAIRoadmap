@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAI Developer Roadmap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid #667eea;
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .roadmap-section {
+            margin-bottom: 40px;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .roadmap-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            cursor: pointer;
+        }
+
+        .section-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #333;
+            font-weight: 600;
+            flex-grow: 1;
+        }
+
+        .toggle-icon {
+            font-size: 1.2rem;
+            color: #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .roadmap-section.collapsed .toggle-icon {
+            transform: rotate(-90deg);
+        }
+
+        .section-content {
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .roadmap-section.collapsed .section-content {
+            max-height: 0;
+        }
+
+        .subsection {
+            margin-bottom: 25px;
+        }
+
+        .subsection h3 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subsection ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .subsection li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .subsection li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .resources a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .resources a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .mini-project {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .mini-project h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .stack-example {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid #e9ecef;
+        }
+
+        .stack-example h4 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .stack-example ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .stack-example li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .stack-example li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .stack-example strong {
+            color: #495057;
+        }
+
+        .final-tips {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .final-tips h2 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .final-tips ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .final-tips li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .final-tips li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+                border-radius: 15px;
+            }
+
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .roadmap-section {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .section-number {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+        }
+
+        .completion-tracker {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .completion-tracker h4 {
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .completion-percentage {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .completion-tracker {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="completion-tracker">
+        <h4>Progress</h4>
+        <div class="completion-percentage">0% Complete</div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">GenAI Developer Roadmap</h1>
+            <p class="subtitle">for .NET, Python, React, SQL/NoSQL, AWS Full-Stack Developers</p>
+        </div>
+
+        <div class="roadmap-section" data-section="1">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-number">1</div>
+                <h2 class="section-title">AI & LLM Fundamentals (1–2 weeks)</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Learn:</h3>
+                    <ul>
+                        <li>What is an LLM? How do transformers work?</li>
+                        <li>Prompt engineering: zero-shot, few-shot, chain-of-thought</li>
+                        <li>Understanding hallucinations & context windows</li>
+                    </ul>
+                </div>
+
+                <div class="subsection resources">
+                    <h3>Resources:</h3>
+                    <ul>
+                        <li><a href="https://www.promptingguide.ai/" target="_blank">Prompt Engineering Guide</a></li>
+                        <li><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank">Andrej Karpathy – Intro to LLMs (YouTube)</a></li>
+                        <li><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank">The Illustrated Transformer</a></li>
+                    </ul>
+                </div>
+
+                <div class="mini-project">
+                    <h4>Mini-Project:</h4>
+                    <p>ChatGPT-like app using Python + OpenAI API</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-section" data-section="2">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-number">2</div>
+                <h2 class="section-title">APIs, SDKs & Frameworks (2–3 weeks)</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Learn:</h3>
+                    <ul>
+                        <li>OpenAI API (Python & .NET)</li>
+                        <li>AWS Bedrock (Python `boto3`, .NET AWS SDK)</li>
+                        <li>Hugging Face Inference API</li>
+                        <li>LangChain (Python), LangChain.js (JavaScript)</li>
+                        <li>Microsoft Semantic Kernel (.NET)</li>
+                    </ul>
+                </div>
+
+                <div class="subsection resources">
+                    <h3>Resources:</h3>
+                    <ul>
+                        <li><a href="https://platform.openai.com/docs/" target="_blank">OpenAI API Docs</a></li>
+                        <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html" target="_blank">AWS Bedrock Developer Guide</a></li>
+                        <li><a href="https://python.langchain.com/" target="_blank">LangChain Python Docs</a></li>
+                        <li><a href="https://js.langchain.com/" target="_blank">LangChain.js Docs</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/semantic-kernel/" target="_blank">Semantic Kernel Docs</a></li>
+                    </ul>
+                </div>
+
+                <div class="mini-project">
+                    <h4>Mini-Projects:</h4>
+                    <ul>
+                        <li>AI-powered email summarizer</li>
+                        <li>React chatbot with .NET/Python backend</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-section" data-section="3">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-number">3</div>
+                <h2 class="section-title">Retrieval-Augmented Generation (RAG) (3–4 weeks)</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Learn:</h3>
+                    <ul>
+                        <li>Embeddings (OpenAI, AWS Titan)</li>
+                        <li>Vector databases (Pinecone, Weaviate, Milvus, Chroma)</li>
+                        <li>Document chunking & ingestion</li>
+                        <li>Hybrid search: SQL/NoSQL + vector search</li>
+                    </ul>
+                </div>
+
+                <div class="subsection resources">
+                    <h3>Resources:</h3>
+                    <ul>
+                        <li><a href="https://platform.openai.com/docs/guides/embeddings" target="_blank">OpenAI Embeddings Guide</a></li>
+                        <li><a href="https://docs.pinecone.io/" target="_blank">Pinecone Docs</a></li>
+                        <li><a href="https://weaviate.io/developers/weaviate" target="_blank">Weaviate Docs</a></li>
+                        <li><a href="https://docs.trychroma.com/" target="_blank">Chroma Docs</a></li>
+                    </ul>
+                </div>
+
+                <div class="stack-example">
+                    <h4>Stack Example:</h4>
+                    <ul>
+                        <li><strong>Backend</strong>: Python FastAPI / .NET Web API</li>
+                        <li><strong>Storage</strong>: AWS S3 + PostgreSQL (metadata) + Pinecone (embeddings)</li>
+                        <li><strong>Frontend</strong>: React with streaming AI responses</li>
+                    </ul>
+                </div>
+
+                <div class="mini-project">
+                    <h4>Mini-Project:</h4>
+                    <p>"Ask My Company Docs" web app</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-section" data-section="4">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-number">4</div>
+                <h2 class="section-title">Multi-Agent & Workflow Orchestration (3–4 weeks)</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Learn:</h3>
+                    <ul>
+                        <li>Multi-agent AI patterns</li>
+                        <li>Model orchestration tools</li>
+                        <li>Guardrails & validation</li>
+                    </ul>
+                </div>
+
+                <div class="subsection resources">
+                    <h3>Resources:</h3>
+                    <ul>
+                        <li><a href="https://www.langchain.com/langgraph" target="_blank">LangGraph Docs</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/semantic-kernel/concepts/plugins" target="_blank">Microsoft Semantic Kernel Skills</a></li>
+                        <li><a href="https://crewai.io/" target="_blank">CrewAI</a></li>
+                        <li><a href="https://microsoft.github.io/autogen/" target="_blank">AutoGen</a></li>
+                    </ul>
+                </div>
+
+                <div class="mini-project">
+                    <h4>Mini-Project:</h4>
+                    <p>AI research assistant with agents: researcher, summarizer, fact-checker</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-section" data-section="5">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-number">5</div>
+                <h2 class="section-title">Multimodal AI (2–3 weeks)</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Learn:</h3>
+                    <ul>
+                        <li>Text-to-Image (DALL·E, Stable Diffusion)</li>
+                        <li>Image-to-Text (BLIP, AWS Rekognition)</li>
+                        <li>Speech-to-Text (Whisper, AWS Transcribe)</li>
+                        <li>Text-to-Speech (AWS Polly, ElevenLabs)</li>
+                    </ul>
+                </div>
+
+                <div class="subsection resources">
+                    <h3>Resources:</h3>
+                    <ul>
+                        <li><a href="https://platform.openai.com/docs/guides/images" target="_blank">OpenAI DALL·E</a></li>
+                        <li><a href="https://github.com/AUTOMATIC1111/stable-diffusion-webui" target="_blank">Stable Diffusion WebUI</a></li>
+                        <li><a href="https://github.com/openai/whisper" target="_blank">Whisper GitHub</a></li>
+                        <li><a href="https://docs.aws.amazon.com/transcribe/" target="_blank">AWS Transcribe Docs</a></li>
+                        <li><a href="https://docs.aws.amazon.com/polly/" target="_blank">AWS Polly Docs</a></li>
+                    </ul>
+                </div>
+
+                <div class="mini-project">
+                    <h4>Mini-Project:</h4>
+                    <p>Podcast summarizer with transcript → blog post + AI-generated cover image</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-section" data-section="6">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-number">6</div>
+                <h2 class="section-title">Deployment, Scaling & MLOps (Ongoing)</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Learn:</h3>
+                    <ul>
+                        <li>Deploying AI apps on AWS Lambda, ECS, Fargate</li>
+                        <li>AWS SageMaker for custom model hosting</li>
+                        <li>CI/CD with GitHub Actions</li>
+                        <li>Monitoring with CloudWatch / Prometheus</li>
+                        <li>Cost optimization strategies</li>
+                    </ul>
+                </div>
+
+                <div class="subsection resources">
+                    <h3>Resources:</h3>
+                    <ul>
+                        <li><a href="https://docs.aws.amazon.com/lambda/" target="_blank">AWS Lambda Docs</a></li>
+                        <li><a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html" target="_blank">AWS ECS Docs</a></li>
+                        <li><a href="https://docs.aws.amazon.com/sagemaker/" target="_blank">AWS SageMaker Docs</a></li>
+                        <li><a href="https://mlflow.org/" target="_blank">MLflow</a></li>
+                    </ul>
+                </div>
+
+                <div class="mini-project">
+                    <h4>Mini-Project:</h4>
+                    <p>Deploy a RAG-powered chatbot with CI/CD pipeline</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-section" data-section="7">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-number">7</div>
+                <h2 class="section-title">Full AI Product Development (2–3 months)</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Possible Projects:</h3>
+                    <ul>
+                        <li>AI-powered recruitment assistant</li>
+                        <li>AI-driven analytics dashboard</li>
+                        <li>Multi-modal note-taking assistant</li>
+                    </ul>
+                </div>
+
+                <div class="stack-example">
+                    <h4>Suggested Stack:</h4>
+                    <ul>
+                        <li><strong>Frontend</strong>: React (Next.js / Vite)</li>
+                        <li><strong>Backend</strong>: Python FastAPI / .NET Web API</li>
+                        <li><strong>AI</strong>: AWS Bedrock + OpenAI API</li>
+                        <li><strong>Database</strong>: PostgreSQL + Pinecone</li>
+                        <li><strong>Hosting</strong>: AWS ECS / Lambda</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-section" data-section="8">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-number">8</div>
+                <h2 class="section-title">Portfolio & Career Growth</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Actions:</h3>
+                    <ul>
+                        <li>Build 3–5 polished AI projects</li>
+                        <li>Document builds on GitHub & LinkedIn</li>
+                        <li>Contribute to open-source AI tooling</li>
+                    </ul>
+                </div>
+
+                <div class="subsection resources">
+                    <h3>Good Open-Source Projects to Contribute:</h3>
+                    <ul>
+                        <li><a href="https://github.com/langchain-ai/langchain" target="_blank">LangChain</a></li>
+                        <li><a href="https://github.com/microsoft/semantic-kernel" target="_blank">Semantic Kernel</a></li>
+                        <li><a href="https://github.com/deepset-ai/haystack" target="_blank">Haystack</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="final-tips">
+            <h2>Final Tips</h2>
+            <ul>
+                <li>Keep a <strong>"Prompt Notebook"</strong> for effective prompts you discover</li>
+                <li>Track API usage costs from day one</li>
+                <li>Focus on <strong>shipping complete AI features</strong>, not just prototypes</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const section = header.parentElement;
+            section.classList.toggle('collapsed');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const sections = document.querySelectorAll('.roadmap-section');
+            const collapsedSections = document.querySelectorAll('.roadmap-section.collapsed');
+            const completedSections = sections.length - collapsedSections.length;
+            const progressPercentage = Math.round((completedSections / sections.length) * 100);
+            
+            document.querySelector('.completion-percentage').textContent = `${progressPercentage}% Complete`;
+            document.querySelector('.progress-fill').style.width = `${progressPercentage}%`;
+        }
+
+        // Initialize progress
+        updateProgress();
+
+        // Add smooth scrolling for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                // Collapse all sections
+                document.querySelectorAll('.roadmap-section').forEach(section => {
+                    section.classList.add('collapsed');
+                });
+                updateProgress();
+            }
+        });
+
+        // Add entrance animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.roadmap-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
